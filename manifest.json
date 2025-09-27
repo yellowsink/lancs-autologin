@@ -1,0 +1,31 @@
+{
+	"$schema": "https://www.schemastore.org/webextension.json",
+
+	"name": "lancs-uni-autologin",
+	"version": "1.0",
+	"description": "Automatically fills my username, TOTP code, and password on weblogin.lancs.ac.uk",
+
+	"browser_specific_settings": {
+		"gecko": {
+			"id": "lancs-autologin@yellows.ink"
+		}
+	},
+
+	"manifest_version": 2,
+	"permissions": [
+		"https://weblogin.lancs.ac.uk/*"
+	],
+
+	"content_scripts": [
+		{
+			"matches": ["https://weblogin.lancs.ac.uk/*"],
+			"js": ["content.bundle.js"],
+			"run_at": "document_idle"
+		}
+	],
+
+	"icons": {
+		"32": "lancaster.svg",
+		"64": "lancaster.svg"
+	}
+}

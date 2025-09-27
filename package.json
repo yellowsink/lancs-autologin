@@ -1,0 +1,12 @@
+{
+	"scripts": {
+		"build": "pnpm esbuild --bundle content.js --outfile=content.bundle.js --format=esm && web-ext build --overwrite-dest"
+	},
+	"devDependencies": {
+		"esbuild": "^0.25.8",
+		"web-ext": "^8.9.0"
+	},
+	"dependencies": {
+		"totp-generator": "^1.0.0"
+	}
+}

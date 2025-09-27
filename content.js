@@ -1,9 +1,5 @@
 import { TOTP } from "totp-generator";
 
-const USERNAME = "USERNAME HERE",
-	PASSWORD = "PASSWORD HERE",
-	TOTP_SECRET = "TOTP SECRET HERE";
-
 async function waitFor(selector) {
 	let result;
 
@@ -19,17 +15,19 @@ async function doAutoFill() {
 	// this is #xsubmit for username, #submit for password so idk whats up w that
 	const submit = await waitFor("input[type=submit]");
 
+	let { uname, pass, totp } = await browser.storage.sync.get(["uname", "pass", "totp"]);
+
 	switch (inputBox.id) {
 		case "username":
-			inputBox.value = USERNAME;
+			inputBox.value = uname;
 			break;
 
 		case "password":
-			inputBox.value = PASSWORD;
+			inputBox.value = pass;
 			break;
 
 		case "otp":
-			inputBox.value = TOTP.generate(TOTP_SECRET).otp;
+			inputBox.value = TOTP.generate(totp).otp;
 			break;
 
 		default:
